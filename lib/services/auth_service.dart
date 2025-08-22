@@ -6,7 +6,6 @@ class AuthService extends ChangeNotifier {
 
   User? get currentUser => _auth.currentUser;
 
-  // Register
   Future<String?> register(String email, String password) async {
     try {
       await _auth.createUserWithEmailAndPassword(
@@ -17,7 +16,6 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  // Login
   Future<String?> login(String email, String password) async {
     try {
       await _auth.signInWithEmailAndPassword(email: email, password: password);
@@ -27,7 +25,6 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  // Logout
   Future<void> logout() async {
     await _auth.signOut();
   }
